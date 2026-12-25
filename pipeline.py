@@ -18,7 +18,9 @@ def run_pipeline(url):
 
     for row in db.execute("select count(*) from users"):
         print("users loaded:", row[0])
-
+    
+    for user in users:
+                   print((user["name"], user["email"]))
     db.close()
 
 run_pipeline("https://jsonplaceholder.typicode.com/users")
